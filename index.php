@@ -24,67 +24,88 @@
 </head>
 
 <body>
-	<div id="rahmen">
-		<div class="gruende right">
-			<jdoc:include type="modules" name="gruende" style="xhtml" />
-		</div>
-		<div class="logo left">
-			<jdoc:include type="modules" name="logo" style="xhtml" />
+	<div class="contact-bar">
+		<div class="site-shell contact-bar__inner">
+			<div class="gruende">
+				<jdoc:include type="modules" name="gruende" style="xhtml" />
+			</div>
+			<a class="contact-bar__phone" href="tel:+4970729279777" aria-label="Asana24 telefonisch erreichen">
+				<span aria-hidden="true">&#9742;</span>
+				+49 (0) 7072 9279777
+			</a>
 		</div>
 	</div>
-<div>
-		<nav style="width:100%" class="navbar navbar-default">
-		  	<div class="navbar-header">
-		      <button onclick="showHideMenu()" type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-		        <span class="icon-bar"></span>
-		        <span class="icon-bar"></span>
-		        <span class="icon-bar"></span>
-		      </button>
-		  </div>
-		    <div id="navbar" class="collapse navigation">
-		      <ul class="nav navbar-nav">
-		      	<div class="navi">
-		        <jdoc:include type="modules" name="navigation" style="xhtml" />
-		        </div>
-		      </ul>
+
+	<header class="site-header">
+		<div class="site-shell site-header__inner">
+			<div class="logo">
+				<jdoc:include type="modules" name="logo" style="xhtml" />
+			</div>
+
+			<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navbar" aria-label="Menü öffnen">
+				<span></span>
+				<span></span>
+				<span></span>
+			</button>
+
+			<nav id="navbar" class="navigation" aria-label="Hauptnavigation">
+				<jdoc:include type="modules" name="navigation" style="xhtml" />
+			</nav>
+
+			<a class="header-contact" href="/kontakt">
+				<span>Persönliche Beratung</span>
+				<strong>Kontakt aufnehmen</strong>
+			</a>
 		</div>
-		</nav>
-	</div>
-<div id="rahmen">
-	<div class="container">
-		<div class="image left right">
+	</header>
+
+	<main class="main-content">
+		<div class="hero">
 			<jdoc:include type="modules" name="imageslider" style="xhtml" />
 		</div>
+
+		<div class="site-shell content-shell">
 			<jdoc:include type="component" />
+		</div>
+
 		<div class="anruf">
 			<jdoc:include type="modules" name="anruf" style="xhtml" />
 		</div>
-		<div class="content left">
+
+		<div class="site-shell form-shell">
 			<jdoc:include type="modules" name="contactformular" style="xhtml" />
-		</div>
-		<div class="content left">
 			<jdoc:include type="modules" name="fragebogen" style="xhtml" />
 		</div>
-	</div>
-	<div class="footer">
-		<div class="footerelement">
+	</main>
+
+	<footer class="footer">
+		<div class="site-shell footerelement">
 			<jdoc:include type="modules" name="footer" style="xhtml" />
 		</div>
-	</div>
-</div>
+	</footer>
 
 <script>
-	function showHideMenu() {
-		//Navigation hidden
-		console.log(document.getElementById('navbar'))
-		console.log(document.getElementById('navbar').className)
-		if(document.getElementById('navbar').className.indexOf('in') == -1) {
-			document.getElementById('navbar').className = 'navbar-collapse collapse in';
-		}  else {
-			//Show navigation
-			document.getElementById('navbar').className = 'navbar-collapse collapse';
-		}
-	}
+	(function () {
+		const button = document.querySelector('.menu-toggle');
+		const navigation = document.getElementById('navbar');
+
+		if (!button || !navigation) return;
+
+		button.addEventListener('click', function () {
+			const isOpen = button.getAttribute('aria-expanded') === 'true';
+			button.setAttribute('aria-expanded', String(!isOpen));
+			navigation.classList.toggle('is-open', !isOpen);
+			document.body.classList.toggle('menu-open', !isOpen);
+		});
+
+		navigation.addEventListener('click', function (event) {
+			if (event.target.closest('a')) {
+				button.setAttribute('aria-expanded', 'false');
+				navigation.classList.remove('is-open');
+				document.body.classList.remove('menu-open');
+			}
+		});
+	}());
 </script>
 
 </body>

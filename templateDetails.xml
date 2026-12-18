@@ -2,16 +2,17 @@
 <!DOCTYPE install PUBLIC "-//Joomla! 1.6//DTD template 1.0//EN" "http://www.joomla.org/xml/dtd/1.6/template-install.dtd"> 
 <extension
     version="3.0" type="template" client="site"> 
-  <name>templatename</name>
-  <title>Teplatename</title>
-  <creationDate>19.03.16</creationDate>
-  <author>Templatename</author>
+  <name>asana24</name>
+  <title>Asana24 modern</title>
+  <creationDate>18.12.26</creationDate>
+  <author>Asana24</author>
   <authorEmail></authorEmail>
-  <authorUrl>https://domain.com</authorUrl>
+  <authorUrl>https://asana24.de</authorUrl>
   <version>0.0.2</version>
-  <description>Templatename Template</description>
+  <description>Modernes responsives Joomla-Template für Asana24</description>
   <files> 
     <folder>css</folder>
+    <folder>fonts</folder>
     <folder>images</folder>
     <filename>index.php</filename>
     <filename>index.html</filename>
