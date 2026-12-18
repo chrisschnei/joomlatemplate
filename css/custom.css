@@ -1,16 +1,16 @@
 /* Modern Asana24 template */
 :root {
-	--navy: #173f5f;
-	--navy-dark: #102d43;
-	--teal: #397d78;
-	--teal-light: #e8f2ef;
-	--coral: #e98667;
-	--cream: #fbfaf7;
-	--ink: #24343d;
-	--muted: #667780;
-	--line: #dde7e4;
+	--navy: #21409a;
+	--navy-dark: #19327a;
+	--teal: #21409a;
+	--teal-light: #f1f3f7;
+	--coral: #21409a;
+	--cream: #f3f4f6;
+	--ink: #343434;
+	--muted: #6b7280;
+	--line: #d1d5db;
 	--white: #ffffff;
-	--shadow: 0 18px 50px rgba(23, 63, 95, 0.12);
+	--shadow: 0 18px 50px rgba(33, 64, 154, 0.12);
 }
 
 @font-face {
@@ -102,7 +102,7 @@ a:focus {
 	position: relative;
 	z-index: 100;
 	background: rgba(255, 255, 255, 0.96);
-	border-bottom: 1px solid rgba(23, 63, 95, 0.08);
+	border-bottom: 1px solid rgba(33, 64, 154, 0.08);
 }
 
 .site-header__inner {
@@ -224,7 +224,7 @@ a:focus {
 	max-width: 1180px;
 	margin: 28px auto 0;
 	overflow: hidden;
-	border-radius: 24px;
+	border-radius: 0;
 	background: var(--navy);
 	box-shadow: var(--shadow);
 }
@@ -241,7 +241,7 @@ a:focus {
 	position: absolute;
 	inset: 0;
 	pointer-events: none;
-	background: linear-gradient(90deg, rgba(16, 45, 67, 0.58), rgba(16, 45, 67, 0.05) 62%);
+	background: linear-gradient(90deg, rgba(25, 50, 122, 0.58), rgba(25, 50, 122, 0.05) 62%);
 }
 
 .content-shell {
@@ -292,11 +292,14 @@ a:focus {
 
 .items-row .item {
 	height: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
 	padding: 32px;
 	background: var(--white);
 	border: 1px solid var(--line);
 	border-radius: 18px;
-	box-shadow: 0 10px 30px rgba(23, 63, 95, 0.06);
+	box-shadow: 0 10px 30px rgba(33, 64, 154, 0.06);
 }
 
 .items-row .item h2 {
@@ -324,6 +327,10 @@ a:focus {
 	font-weight: 600;
 }
 
+.items-row .item .btn {
+	margin-top: auto;
+}
+
 .btn,
 .visBtnCon,
 button[type="submit"] {
@@ -340,7 +347,7 @@ button[type="submit"] {
 	font-size: 15px;
 	font-weight: 600;
 	line-height: 1;
-	box-shadow: 0 8px 20px rgba(233, 134, 103, 0.22);
+	box-shadow: 0 8px 20px rgba(33, 64, 154, 0.20);
 }
 
 .btn:hover,
@@ -372,7 +379,7 @@ input[type="color"],
 	padding: 11px 14px;
 	background: var(--white);
 	color: var(--ink);
-	border: 1px solid #ccd9d6;
+	border: 1px solid #d1d5db;
 	border-radius: 8px;
 	box-shadow: none;
 	font-family: "Fira", Arial, sans-serif;
@@ -392,7 +399,7 @@ label,
 }
 
 .vis_mandatory {
-	color: #b44d3a;
+	color: var(--navy);
 }
 
 .form-shell {
@@ -422,7 +429,7 @@ label,
 }
 
 .footer a:hover {
-	color: #b9ddd5;
+	color: #d4d8e3;
 }
 
 .footerelement p {
@@ -559,7 +566,7 @@ label,
 	.hero {
 		width: calc(100% - 32px);
 		margin-top: 16px;
-		border-radius: 16px;
+		border-radius: 0;
 	}
 
 	.hero img {
@@ -596,7 +603,7 @@ label,
 	}
 
 	.hero::after {
-		background: linear-gradient(180deg, rgba(16, 45, 67, 0.08), rgba(16, 45, 67, 0.62));
+		background: linear-gradient(180deg, rgba(25, 50, 122, 0.08), rgba(25, 50, 122, 0.62));
 	}
 
 	.form-shell {
