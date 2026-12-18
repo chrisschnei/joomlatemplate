@@ -1,25 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE install PUBLIC "-//Joomla! 1.6//DTD template 1.0//EN" "http://www.joomla.org/xml/dtd/1.6/template-install.dtd"> 
-<extension
-    version="3.0" type="template" client="site"> 
+<extension type="template" client="site" method="upgrade">
   <name>asana24</name>
   <title>Asana24 modern</title>
-  <creationDate>18.12.26</creationDate>
+  <creationDate>2026-12-18</creationDate>
   <author>Asana24</author>
-  <authorEmail></authorEmail>
   <authorUrl>https://asana24.de</authorUrl>
-  <version>0.0.4</version>
-  <description>Modernes responsives Joomla-Template für Asana24</description>
-  <files> 
+  <copyright>Copyright (C) Asana24</copyright>
+  <license>GNU General Public License version 2 or later</license>
+  <version>1.0.0</version>
+  <description>Modernes, barrierearmes und responsives Joomla-Site-Template für Asana24</description>
+  <files>
     <folder>css</folder>
     <folder>fonts</folder>
-    <folder>images</folder>
+    <folder>js</folder>
+    <folder>language</folder>
     <filename>index.php</filename>
+    <filename>error.php</filename>
+    <filename>joomla.asset.json</filename>
     <filename>index.html</filename>
     <filename>favicon.ico</filename>
     <filename>templateDetails.xml</filename>
     <filename>template_thumbnail.png</filename>
-    <filename>error.php</filename>
   </files>
   <positions>
     <position>logo</position>
@@ -32,4 +33,15 @@
     <position>anruf</position>
     <position>contactformular</position>
   </positions>
+  <config>
+    <fields name="params">
+      <fieldset name="advanced" label="TPL_ASANA24_FIELDSET_ADVANCED">
+        <field name="phone" type="text" label="TPL_ASANA24_PHONE_LABEL" default="+49 (0) 7072 9279777" />
+        <field name="phone_href" type="text" label="TPL_ASANA24_PHONE_HREF_LABEL" default="+4970729279777" />
+        <field name="contact_url" type="text" label="TPL_ASANA24_CONTACT_URL_LABEL" default="/kontakt" />
+        <field name="cookiebot_id" type="text" label="TPL_ASANA24_COOKIEBOT_ID_LABEL" />
+        <field name="cookiebot_domain_group" type="text" label="TPL_ASANA24_COOKIEBOT_DOMAIN_LABEL" />
+      </fieldset>
+    </fields>
+  </config>
 </extension>

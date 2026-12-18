@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "asana24",
+  "version": "1.0.0",
+  "assets": [
+    {
+      "name": "template.asana24.custom",
+      "type": "style",
+      "uri": "css/custom.css"
+    },
+    {
+      "name": "template.asana24.fontawesome",
+      "type": "style",
+      "uri": "css/font-awesome.min.css"
+    },
+    {
+      "name": "template.asana24.template",
+      "type": "script",
+      "uri": "js/template.js",
+      "dependencies": [
+        "core"
+      ]
+    }
+  ]
+}

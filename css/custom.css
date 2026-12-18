@@ -17,18 +17,21 @@
 	font-family: "Fira";
 	src: url("../fonts/FiraSans-Regular.ttf");
 	font-weight: normal;
+	font-display: swap;
 }
 
 @font-face {
 	font-family: "Fira";
 	src: url("../fonts/FiraSans-SemiBold.ttf");
 	font-weight: 600;
+	font-display: swap;
 }
 
 @font-face {
 	font-family: "Fira";
 	src: url("../fonts/FiraSans-Bold.ttf");
 	font-weight: 700;
+	font-display: swap;
 }
 
 *,
@@ -49,6 +52,28 @@ body {
 	font-size: 18px;
 	line-height: 1.65;
 	-webkit-font-smoothing: antialiased;
+}
+
+.skip-link {
+	position: fixed;
+	left: 16px;
+	top: 16px;
+	z-index: 1000;
+	padding: 10px 14px;
+	background: var(--white);
+	color: var(--navy);
+	border: 2px solid var(--navy);
+	border-radius: 8px;
+	transform: translateY(-150%);
+}
+
+.skip-link:focus {
+	transform: translateY(0);
+}
+
+:focus-visible {
+	outline: 3px solid #f59e0b;
+	outline-offset: 3px;
 }
 
 img {
@@ -172,6 +197,10 @@ a:focus {
 }
 
 .navigation li:hover > ul {
+	display: block;
+}
+
+.navigation li:focus-within > ul {
 	display: block;
 }
 
@@ -612,5 +641,19 @@ label,
 
 	.form-shell > div {
 		padding: 22px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
 	}
 }
