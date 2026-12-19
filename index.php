@@ -8,6 +8,8 @@ $app = Factory::getApplication();
 $document = $app->getDocument();
 $wa = $document->getWebAssetManager();
 
+$wa->getRegistry()->addTemplateRegistryFile($app->getTemplate(), $app->getClientId());
+
 $wa->useStyle('template.asana24.fontawesome')
 	->useStyle('template.asana24.custom')
 	->useScript('template.asana24.template');
@@ -50,6 +52,10 @@ if ($cookiebotId !== '') {
 			<div class="gruende">
 				<jdoc:include type="modules" name="gruende" style="xhtml" />
 			</div>
+			<a class="contact-bar__email" href="mailto:info@asana24.de">
+				<span aria-hidden="true">&#9993;</span>
+				info@asana24.de
+			</a>
 			<a class="contact-bar__phone" href="tel:<?php echo htmlspecialchars($phoneHref, ENT_QUOTES, 'UTF-8'); ?>" aria-label="<?php echo htmlspecialchars(Text::_('TPL_ASANA24_CALL_US'), ENT_QUOTES, 'UTF-8'); ?>">
 				<span aria-hidden="true">&#9742;</span>
 				<?php echo htmlspecialchars($phone, ENT_QUOTES, 'UTF-8'); ?>

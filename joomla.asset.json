@@ -6,17 +6,17 @@
     {
       "name": "template.asana24.custom",
       "type": "style",
-      "uri": "css/custom.css"
+      "uri": "templates/asana24/css/custom.css"
     },
     {
       "name": "template.asana24.fontawesome",
       "type": "style",
-      "uri": "css/font-awesome.min.css"
+      "uri": "templates/asana24/css/font-awesome.min.css"
     },
     {
       "name": "template.asana24.template",
       "type": "script",
-      "uri": "js/template.js",
+      "uri": "templates/asana24/js/template.js",
       "dependencies": [
         "core"
       ]
