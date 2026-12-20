@@ -854,6 +854,8 @@ altcha-widget {
 		display: none !important;
 		width: auto !important;
 		max-width: calc(100% - 32px) !important;
+		max-height: calc(100dvh - 136px);
+		overflow-y: auto;
 		padding: 12px !important;
 		background: var(--white) !important;
 		border: 1px solid var(--line) !important;
@@ -912,6 +914,10 @@ altcha-widget {
 
 	.blog-featured .masonry-2 .row {
 		grid-template-columns: 1fr;
+	}
+
+	.blog-featured .masonry-2 .row > [class*="col-"] > strong {
+		align-self: stretch;
 	}
 
 	.items-row .item {

@@ -42,7 +42,9 @@ if ($cookiebotId !== '') {
 <!DOCTYPE html>
 <html lang="<?php echo $this->language; ?>" dir="<?php echo $this->direction; ?>">
 <head>
-	<jdoc:include type="head" />
+	<jdoc:include type="metas" />
+	<jdoc:include type="styles" />
+	<jdoc:include type="scripts" />
 </head>
 
 <body>
@@ -69,13 +71,16 @@ if ($cookiebotId !== '') {
 				<jdoc:include type="modules" name="logo" style="xhtml" />
 			</div>
 
-			<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navbar" aria-label="<?php echo Text::_('TPL_ASANA24_OPEN_MENU'); ?>">
+			<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navbar"
+				aria-label="<?php echo htmlspecialchars(Text::_('TPL_ASANA24_OPEN_MENU'), ENT_QUOTES, 'UTF-8'); ?>"
+				data-open-label="<?php echo htmlspecialchars(Text::_('TPL_ASANA24_OPEN_MENU'), ENT_QUOTES, 'UTF-8'); ?>"
+				data-close-label="<?php echo htmlspecialchars(Text::_('TPL_ASANA24_CLOSE_MENU'), ENT_QUOTES, 'UTF-8'); ?>">
 				<span></span>
 				<span></span>
 				<span></span>
 			</button>
 
-			<nav id="navbar" class="navigation" aria-label="<?php echo Text::_('TPL_ASANA24_MAIN_NAVIGATION'); ?>">
+			<nav id="navbar" class="navigation" aria-label="<?php echo htmlspecialchars(Text::_('TPL_ASANA24_MAIN_NAVIGATION'), ENT_QUOTES, 'UTF-8'); ?>">
 				<jdoc:include type="modules" name="navigation" style="xhtml" />
 			</nav>
 
@@ -87,22 +92,30 @@ if ($cookiebotId !== '') {
 	</header>
 
 	<main id="main-content" class="main-content" tabindex="-1">
-		<div class="hero">
-			<jdoc:include type="modules" name="imageslider" style="xhtml" />
-		</div>
+		<?php if ($this->countModules('imageslider', true)) : ?>
+			<div class="hero">
+				<jdoc:include type="modules" name="imageslider" style="xhtml" />
+			</div>
+		<?php endif; ?>
 
 		<div class="site-shell content-shell">
+			<jdoc:include type="message" />
+			<jdoc:include type="modules" name="inhalt" style="xhtml" />
 			<jdoc:include type="component" />
 		</div>
 
-		<div class="anruf">
-			<jdoc:include type="modules" name="anruf" style="xhtml" />
-		</div>
+		<?php if ($this->countModules('anruf', true)) : ?>
+			<div class="anruf">
+				<jdoc:include type="modules" name="anruf" style="xhtml" />
+			</div>
+		<?php endif; ?>
 
-		<div class="site-shell form-shell">
-			<jdoc:include type="modules" name="contactformular" style="xhtml" />
-			<jdoc:include type="modules" name="fragebogen" style="xhtml" />
-		</div>
+		<?php if ($this->countModules('contactformular', true) || $this->countModules('fragebogen', true)) : ?>
+			<div class="site-shell form-shell">
+				<jdoc:include type="modules" name="contactformular" style="xhtml" />
+				<jdoc:include type="modules" name="fragebogen" style="xhtml" />
+			</div>
+		<?php endif; ?>
 	</main>
 
 	<footer class="footer">
@@ -111,46 +124,6 @@ if ($cookiebotId !== '') {
 		</div>
 	</footer>
 
-	<script>
-		// Mobile menu handler - inline to ensure it always works
-		document.addEventListener('DOMContentLoaded', function() {
-			const button = document.querySelector('.menu-toggle');
-			const navigation = document.getElementById('navbar');
-
-			if (!button || !navigation) {
-				return;
-			}
-
-			const setMenuOpen = (isOpen) => {
-				button.setAttribute('aria-expanded', String(isOpen));
-				navigation.classList.toggle('is-open', isOpen);
-				document.body.classList.toggle('menu-open', isOpen);
-			};
-
-			button.addEventListener('click', (e) => {
-				e.preventDefault();
-				setMenuOpen(button.getAttribute('aria-expanded') !== 'true');
-			});
-
-			navigation.addEventListener('click', (event) => {
-				if (event.target.closest('a')) {
-					setMenuOpen(false);
-				}
-			});
-
-			document.addEventListener('keydown', (event) => {
-				if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
-					setMenuOpen(false);
-					button.focus();
-				}
-			});
-
-			window.addEventListener('resize', () => {
-				if (window.matchMedia('(min-width: 821px)').matches) {
-					setMenuOpen(false);
-				}
-			});
-		});
-	</script>
+	<jdoc:include type="modules" name="debug" style="none" />
 </body>
 </html>

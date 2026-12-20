@@ -8,7 +8,9 @@ use Joomla\CMS\Uri\Uri;
 $app = Factory::getApplication();
 $document = $app->getDocument();
 $wa = $document->getWebAssetManager();
+$wa->getRegistry()->addTemplateRegistryFile($app->getTemplate(), $app->getClientId());
 $wa->useStyle('template.asana24.custom');
+$document->setMetaData('viewport', 'width=device-width, initial-scale=1');
 
 $code = (int) $this->error->getCode();
 
@@ -20,7 +22,9 @@ if ($code > 0 && !headers_sent()) {
 <!DOCTYPE html>
 <html lang="<?php echo $this->language; ?>" dir="<?php echo $this->direction; ?>">
 <head>
-	<jdoc:include type="head" />
+	<jdoc:include type="metas" />
+	<jdoc:include type="styles" />
+	<jdoc:include type="scripts" />
 </head>
 <body>
 	<main class="site-shell content-shell">

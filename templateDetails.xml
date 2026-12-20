@@ -8,7 +8,7 @@
   <copyright>Copyright (C) Asana24</copyright>
   <license>GNU General Public License version 2 or later</license>
   <version>1.0.0</version>
-  <description>Modernes, barrierearmes und responsives Joomla-Site-Template für Asana24</description>
+  <description>TPL_ASANA24_DESC</description>
   <files>
     <folder>css</folder>
     <folder>fonts</folder>
@@ -20,6 +20,7 @@
     <filename>index.html</filename>
     <filename>favicon.ico</filename>
     <filename>templateDetails.xml</filename>
+    <filename>template_preview.png</filename>
     <filename>template_thumbnail.png</filename>
   </files>
   <positions>
@@ -32,6 +33,7 @@
     <position>fragebogen</position>
     <position>anruf</position>
     <position>contactformular</position>
+    <position>debug</position>
   </positions>
   <config>
     <fields name="params">
