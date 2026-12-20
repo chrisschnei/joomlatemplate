@@ -110,5 +110,47 @@ if ($cookiebotId !== '') {
 			<jdoc:include type="modules" name="footer" style="xhtml" />
 		</div>
 	</footer>
+
+	<script>
+		// Mobile menu handler - inline to ensure it always works
+		document.addEventListener('DOMContentLoaded', function() {
+			const button = document.querySelector('.menu-toggle');
+			const navigation = document.getElementById('navbar');
+
+			if (!button || !navigation) {
+				return;
+			}
+
+			const setMenuOpen = (isOpen) => {
+				button.setAttribute('aria-expanded', String(isOpen));
+				navigation.classList.toggle('is-open', isOpen);
+				document.body.classList.toggle('menu-open', isOpen);
+			};
+
+			button.addEventListener('click', (e) => {
+				e.preventDefault();
+				setMenuOpen(button.getAttribute('aria-expanded') !== 'true');
+			});
+
+			navigation.addEventListener('click', (event) => {
+				if (event.target.closest('a')) {
+					setMenuOpen(false);
+				}
+			});
+
+			document.addEventListener('keydown', (event) => {
+				if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+					setMenuOpen(false);
+					button.focus();
+				}
+			});
+
+			window.addEventListener('resize', () => {
+				if (window.matchMedia('(min-width: 821px)').matches) {
+					setMenuOpen(false);
+				}
+			});
+		});
+	</script>
 </body>
 </html>
