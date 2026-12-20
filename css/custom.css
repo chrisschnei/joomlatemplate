@@ -600,14 +600,7 @@ label,
 }
 
 .contact-form legend {
-	font-size: 14px;
-	font-weight: 600;
-	color: var(--muted);
-	text-transform: uppercase;
-	letter-spacing: 0.05em;
-	padding: 0 0 12px;
-	margin-bottom: 16px;
-	border-bottom: 1px solid var(--line);
+	display: none;
 }
 
 .control-group {
@@ -642,11 +635,11 @@ label,
 
 .form-validate .required,
 .control-label .required {
-	color: #dc2626;
+	color: var(--navy);
 }
 
 .control-label .star {
-	color: #dc2626;
+	color: var(--navy);
 	font-weight: 700;
 	margin-left: 2px;
 }
