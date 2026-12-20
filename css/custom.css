@@ -592,7 +592,8 @@ label,
 .contact-form fieldset {
 	border: none;
 	padding: 0;
-	margin: 0 0 24px;
+	margin: 0;
+	background: none;
 }
 
 .contact-form fieldset:last-of-type {
@@ -606,9 +607,12 @@ label,
 .control-group {
 	margin-bottom: 20px;
 	display: grid;
-	grid-template-columns: auto 1fr;
-	gap: 16px;
+	grid-template-columns: 1fr;
+	gap: 8px;
 	align-items: start;
+	padding: 0;
+	border: none;
+	background: none;
 }
 
 .control-group.field-spacer {
@@ -677,6 +681,12 @@ altcha-widget {
 
 .form-horizontal .control-label {
 	text-align: left;
+}
+
+/* Shorten Telefonnummer label */
+#jform_com_fields_telefonnummer-lbl {
+	max-width: 150px;
+	word-wrap: break-word;
 }
 
 .footer {
